@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(consumer CXX)
+set(CMAKE_CXX_STANDARD 23)
+find_package(btrfs-retriever CONFIG REQUIRED)
+add_executable(consumer main.cpp)
+target_link_libraries(consumer PRIVATE btrfs_retriever::gui_api)

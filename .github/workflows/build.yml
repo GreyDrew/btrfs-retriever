@@ -1,0 +1,97 @@
+# Builds and tests on Linux and Windows, packages each, and assembles one download.
+# Written without being able to run it: expect to adjust package names and Qt versions
+# on the first run.
+name: build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake ninja-build pkg-config rpm \
+            libssl-dev libsqlite3-dev zlib1g-dev libzstd-dev liblzo2-dev
+      - name: Configure, build, test (CLI, engine, tests; warnings are errors)
+        run: |
+          cmake --preset ci
+          cmake --build --preset ci
+          ctest --preset ci
+      - name: Sanitizers
+        run: |
+          cmake --preset sanitize
+          cmake --build --preset sanitize
+          ctest --preset sanitize
+      - name: Package
+        run: |
+          cmake -S . -B build-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DBTRFS_RETRIEVER_BUILD_TESTS=OFF
+          cmake --build build-release
+          (cd build-release && cpack -G TGZ && cpack -G DEB && cpack -G RPM)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-packages
+          path: |
+            build-release/*.tar.gz
+            build-release/*.deb
+            build-release/*.rpm
+
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Dependencies (vcpkg)
+        shell: pwsh
+        run: |
+          & "$env:VCPKG_INSTALLATION_ROOT\vcpkg.exe" install openssl:x64-windows sqlite3:x64-windows zlib:x64-windows zstd:x64-windows
+      - name: Qt (for the GUI)
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.8.*"
+          arch: win64_msvc2022_64
+      - name: Configure and build (tests are POSIX-only for now, so they are off here)
+        shell: pwsh
+        run: |
+          cmake -S . -B build-windows -G Ninja -DCMAKE_BUILD_TYPE=Release `
+            "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" `
+            -DBTRFS_RETRIEVER_BUILD_TESTS=OFF -DBTRFS_RETRIEVER_BUILD_GUI=ON
+          cmake --build build-windows
+      - name: Package
+        shell: pwsh
+        run: |
+          Push-Location build-windows
+          cpack -G ZIP
+          cpack -G NSIS
+          if ((Get-Command candle -ErrorAction SilentlyContinue) -or (Get-Command wix -ErrorAction SilentlyContinue)) { cpack -G WIX }
+          Pop-Location
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-packages
+          path: |
+            build-windows/*.zip
+            build-windows/*.exe
+            build-windows/*.msi
+
+  release:
+    needs: [linux, windows]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: linux-packages, path: dl/linux }
+      - uses: actions/download-artifact@v4
+        with: { name: windows-packages, path: dl/windows }
+      - name: Assemble one download
+        run: |
+          VERSION=$(grep -oP 'project\(btrfs-retriever VERSION \K[0-9.]+' CMakeLists.txt)
+          cmake -DLINUX_DIR=dl/linux -DWINDOWS_DIR=dl/windows -DSOURCE_DIR=. -DVERSION=$VERSION \
+                -DOUT_DIR=out -P packaging/assemble-release.cmake
+      - uses: actions/upload-artifact@v4
+        with:
+          name: btrfs-retriever-all-platforms
+          path: out/*.zip

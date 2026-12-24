@@ -1,0 +1,23 @@
+{
+  "name": "btrfs-retriever",
+  "version": "1.0.0",
+  "dependencies": [
+    "openssl",
+    "sqlite3",
+    "zlib",
+    "zstd",
+    "lzo",
+    {
+      "name": "qtbase",
+      "default-features": false,
+      "features": [
+        "network",
+        "openssl",
+        "png",
+        "widgets",
+        "windeployqt"
+      ]
+    }
+  ],
+  "builtin-baseline": "e718146b7d5cdb124b7c2634696df6598a8f8dc7"
+}

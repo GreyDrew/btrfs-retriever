@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="30" viewBox="0 0 640 30" role="img" aria-label="Filesystem Btrfs, active testing, C++23, license MIT">
+  <g font-family="'Share Tech Mono','Courier New',monospace" font-size="12" fill="#1a3c27" stroke="none">
+    <rect x="1" y="3" width="164" height="24" rx="2" fill="#f5f0e1" stroke="#2d5a3f"/>
+    <text x="83" y="19" text-anchor="middle">FILESYSTEM: BTRFS</text>
+    <rect x="177" y="3" width="118" height="24" rx="2" fill="#f5f0e1" stroke="#2d5a3f"/>
+    <text x="236" y="19" text-anchor="middle">STATUS: TESTING</text>
+    <rect x="307" y="3" width="70" height="24" rx="2" fill="#f5f0e1" stroke="#2d5a3f"/>
+    <text x="342" y="19" text-anchor="middle">C++23</text>
+    <rect x="389" y="3" width="128" height="24" rx="2" fill="#f5f0e1" stroke="#2d5a3f"/>
+    <text x="453" y="19" text-anchor="middle">LICENSE: MIT</text>
+  </g>
+</svg>

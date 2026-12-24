@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="icons/icon.png">../../resources/icons/icon.png</file>
+        <file alias="icons/icon-32.png">../../resources/icons/hicolor/32x32/btrfs-retriever.png</file>
+        <file alias="icons/icon-64.png">../../resources/icons/hicolor/64x64/btrfs-retriever.png</file>
+        <file alias="icons/icon-128.png">../../resources/icons/hicolor/128x128/btrfs-retriever.png</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b3a33"/><stop offset="1" stop-color="#021c18"/>
+    </linearGradient>
+    <linearGradient id="disk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fcfa3"/><stop offset="1" stop-color="#128a6c"/>
+    </linearGradient>
+    <clipPath id="right"><rect x="256" y="0" width="256" height="512"/></clipPath>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#tile)"/>
+  <!-- intact right half -->
+  <g clip-path="url(#right)">
+    <circle cx="256" cy="256" r="176" fill="url(#disk)"/>
+    <circle cx="256" cy="256" r="118" fill="none" stroke="#021c18" stroke-opacity=".28" stroke-width="6"/>
+    <circle cx="256" cy="256" r="64" fill="none" stroke="#021c18" stroke-opacity=".28" stroke-width="6"/>
+  </g>
+  <!-- left half fragmenting: ring segments pulling apart, then loose blocks -->
+  <path d="M238 80.6 A176 176 0 0 0 128.6 126.6 L174 172 A112 112 0 0 1 238 144 Z" fill="#2fb88f"/>
+  <path d="M104 150 A176 176 0 0 0 84.4 214 L148 224 A112 112 0 0 1 160 190 Z" fill="#2fb88f" transform="translate(-14 -6)"/>
+  <path d="M82 246 A176 176 0 0 0 98 330 L158 304 A112 112 0 0 1 148 262 Z" fill="#26a07c" transform="translate(-30 4)"/>
+  <path d="M118 354 A176 176 0 0 0 176 414 L204 358 A112 112 0 0 1 172 326 Z" fill="#1f8a6b" transform="translate(-34 16)"/>
+  <rect x="150" y="436" width="30" height="30" rx="5" fill="#1b7a5f"/>
+  <rect x="82" y="396" width="22" height="22" rx="4" fill="#18684f"/>
+  <rect x="58" y="300" width="18" height="18" rx="3" fill="#18684f"/>
+  <rect x="44" y="196" width="14" height="14" rx="3" fill="#12523f"/>
+  <rect x="64" y="110" width="12" height="12" rx="2" fill="#12523f"/>
+  <!-- hub -->
+  <circle cx="256" cy="256" r="26" fill="#021c18"/>
+  <circle cx="256" cy="256" r="12" fill="#e8d9b5"/>
+</svg>

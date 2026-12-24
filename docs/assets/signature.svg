@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="120" viewBox="0 0 1000 120" role="img" aria-label="Signed Theophelus Chirambiwa, author">
+  <line x1="0" y1="8" x2="1000" y2="8" stroke="#4a7c59" stroke-dasharray="5 4"/>
+  <g transform="translate(24 76) rotate(-3)">
+    <text font-family="'Mrs Saint Delafield','Brush Script MT','Segoe Script','Snell Roundhand',cursive" font-size="54" fill="#1a3c27">G.Drew</text>
+  </g>
+  <text x="26" y="104" font-family="'Crimson Text',Georgia,serif" font-size="14" fill="#4a7c59">Theophelus Chirambiwa · Author</text>
+  <text x="976" y="84" text-anchor="end" font-family="'Share Tech Mono','Courier New',monospace" font-size="11" fill="#4a7c59" letter-spacing="1">EVIDENCE-GRADED RECOVERY</text>
+  <text x="976" y="100" text-anchor="end" font-family="'Share Tech Mono','Courier New',monospace" font-size="11" fill="#4a7c59" letter-spacing="1">MIDG.INC FORENSICS</text>
+</svg>

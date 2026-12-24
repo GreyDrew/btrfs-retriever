@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Btrfs Retriever
+Version=1.0.0
+GenericName=Btrfs Recovery Tool
+Comment=Recover deleted Btrfs files from disk images
+Exec=btrfs-retriever
+Icon=btrfs-retriever
+Terminal=false
+StartupNotify=true
+StartupWMClass=btrfs-retriever
+Categories=Utility;FileTools;System;
+Keywords=btrfs;recovery;forensics;filesystem;

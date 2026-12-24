@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="230" viewBox="0 0 1000 230" role="img" aria-label="btrfs-retriever">
+  <rect width="1000" height="230" rx="6" fill="#1a3c27"/>
+  <rect x="6" y="6" width="988" height="218" rx="4" fill="none" stroke="#d4a017" stroke-width="2"/>
+  <rect x="12" y="12" width="976" height="206" rx="3" fill="none" stroke="#d4a017" stroke-width="1"/>
+  <g transform="translate(850 44) rotate(15)">
+    <rect x="-62" y="-16" width="124" height="32" fill="none" stroke="#d4a017" stroke-opacity=".8" stroke-width="2"/>
+    <text x="0" y="6" text-anchor="middle" font-family="'Share Tech Mono','Courier New',monospace" font-size="15" letter-spacing="3" fill="#d4a017" fill-opacity=".85">EVIDENCE-LED</text>
+  </g>
+  <text x="500" y="112" text-anchor="middle" font-family="'Share Tech Mono','Courier New',monospace" font-size="52" letter-spacing="5" fill="#f5f0e1">BTRFS-RETRIEVER</text>
+  <text x="500" y="158" text-anchor="middle" font-family="'Crimson Text',Georgia,serif" font-style="italic" font-size="21" fill="#e8e0cc">Deleted-file recovery and evidence grading for Btrfs disk images</text>
+</svg>

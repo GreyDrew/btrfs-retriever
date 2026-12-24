@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>btrfs-retriever</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Crimson+Text:wght@400;600;700&family=Mrs+Saint+Delafield&display=swap');
+
+        :root {
+            --forest-dark: #1a3c27;
+            --forest-mid: #2d5a3f;
+            --forest-light: #4a7c59;
+            --cream: #f5f0e1;
+            --cream-dark: #e8e0cc;
+            --cream-warm: #faf6eb;
+            --amber: #d4a017;
+            --redaction: #2c241b;
+            --border-color: #d0d7de;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+            background-color: #ffffff;
+            color: #24292e;
+            line-height: 1.6;
+            padding: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* GitHub Header Simulation */
+        .github-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+            color: #57606a;
+        }
+
+        .readme-box {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+        }
+
+        .readme-header {
+            padding: 16px 24px;
+            background: #f6f8fa;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .readme-title {
+            font-weight: 600;
+            color: #24292e;
+        }
+
+        .readme-content {
+            padding: 48px;
+            background-color: var(--cream-warm);
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.06'/%3E%3C/svg%3E");
+            position: relative;
+        }
+
+        /* Forensic Styling within Markdown */
+        .classified-banner {
+            background: var(--forest-dark);
+            border: 3px double var(--amber);
+            border-radius: 4px;
+            padding: 40px;
+            margin-bottom: 32px;
+            position: relative;
+            text-align: center;
+            color: var(--cream);
+        }
+
+        .stamp {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 14px;
+            color: rgba(212, 160, 23, 0.8);
+            border: 2px solid rgba(212, 160, 23, 0.8);
+            padding: 6px 16px;
+            transform: rotate(15deg);
+            letter-spacing: 3px;
+        }
+
+        h1 {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 42px;
+            color: var(--cream);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin: 0;
+        }
+
+        h2 {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 24px;
+            color: var(--forest-dark);
+            margin-top: 40px;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--forest-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            font-size: 16px;
+            color: #3d3429;
+        }
+
+        /* Evidence Tags */
+        .tag-container {
+            display: flex;
+            gap: 8px;
+            margin: 24px 0;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 4px 12px;
+            background: var(--cream);
+            border: 1px solid var(--forest-mid);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 12px;
+            color: var(--forest-dark);
+            border-radius: 2px;
+        }
+
+        /* Redaction */
+        .redacted {
+            background: var(--redaction);
+            color: var(--redaction);
+            padding: 0 4px;
+            cursor: help;
+            transition: all 0.3s;
+        }
+
+        .redacted:hover {
+            background: transparent;
+            color: var(--amber);
+        }
+
+        /* Code Blocks */
+        pre {
+            background: #1a1a1a;
+            border: 1px solid var(--forest-dark);
+            border-radius: 4px;
+            padding: 16px;
+            overflow-x: auto;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 13px;
+            color: var(--cream);
+        }
+
+        code {
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        /* Hex Dump Style */
+        .hex-line {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 4px;
+        }
+        .hex-offset { color: var(--amber); min-width: 80px; }
+        .hex-bytes { color: #fff; min-width: 240px; letter-spacing: 2px; }
+        .hex-ascii { color: var(--forest-light); }
+
+        /* Signature */
+        .signature-section {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--forest-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .signature {
+            font-family: 'Mrs Saint Delafield', cursive;
+            font-size: 36px;
+            color: var(--forest-dark);
+            transform: rotate(-3deg);
+        }
+
+        .sign-off-text {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            color: var(--forest-light);
+            text-align: right;
+            text-transform: uppercase;
+        }
+
+        /* Lists */
+        ul {
+            margin-bottom: 16px;
+            padding-left: 24px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Links */
+        a {
+            color: var(--forest-mid);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+            color: var(--amber);
+        }
+
+        .coffee-stain {
+            position: absolute;
+            bottom: -40px;
+            right: -40px;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 12px solid rgba(139, 69, 19, 0.04);
+            pointer-events: none;
+            filter: blur(1px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="github-nav">
+        <svg height="16" viewBox="0 0 16 16" version="1.1" width="16" fill="#57606a"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9z"/></svg>
+        <span>GreyDrew / btrfs-retriever / README.md</span>
+    </div>
+
+    <div class="readme-box">
+        <div class="readme-header">
+            <span class="readme-title">README.md</span>
+            <span style="font-size: 12px; color: #57606a;">MIT License</span>
+        </div>
+
+        <div class="readme-content">
+            <div class="coffee-stain"></div>
+
+            <div class="classified-banner">
+                <div class="stamp">EVIDENCE-LED</div>
+                <h1>btrfs-retriever</h1>
+                <p style="color: var(--cream-dark); margin-top: 12px; font-style: italic;">Deleted-file recovery and evidence grading for Btrfs disk images</p>
+            </div>
+
+            <div class="tag-container">
+                <span class="tag">FILESYSTEM: BTRFS</span>
+                <span class="tag">STATUS: TESTING</span>
+                <span class="tag">C++23</span>
+                <span class="tag">LICENSE: MIT</span>
+            </div>
+
+            <h2>Operational Overview</h2>
+            <p>
+                <strong>btrfs-retriever</strong> reads Btrfs metadata directly (superblocks, chunk map, tree blocks) to list files and to recover
+                <em>deleted</em> ones from older tree roots, grading every result by the evidence behind it. The image is opened read-only and is never modified.
+            </p>
+            <p>
+                <em>Btrfs recovery searches historical metadata and grades each result by its evidence. Freed blocks may be reused over time, so preserve the original media and work from a copy for the strongest results.</em>
+            </p>
+
+            <h2>Capabilities</h2>
+            <ul>
+                <li><strong>Metadata Reading:</strong> every superblock copy, the chunk map, the root tree and subvolumes, with checksums verified.</li>
+                <li><strong>Deleted Recovery:</strong> older roots from the superblock's backup slots, snapshots and stale-leaf versions, each file rated T1 (strongest) to T5.</li>
+                <li><strong>Images:</strong> raw files, MBR/GPT disks, E01, VirtualBox VDI and VMware VMDK including snapshot chains.</li>
+                <li><strong>Integrity:</strong> hash-chained run records, SHA-256 seals, and optional Ed25519 signatures.</li>
+            </ul>
+
+            <h2>Processing Pipeline</h2>
+            <p>Every run follows the same four stages:</p>
+            <ol>
+                <li><strong>Inspect:</strong> <code>info</code> and <code>audit</code> report superblocks, backup roots and inconsistencies as observations.</li>
+                <li><strong>Index:</strong> <code>scan</code> identifies the image and writes the run directory.</li>
+                <li><strong>Recover:</strong> <code>recover</code> reads older roots and rates each candidate.</li>
+                <li><strong>Output:</strong> files under <code>recovered/T&lt;n&gt;/</code> with a record, plus CSV or JSON reports.</li>
+            </ol>
+
+            <h2>Quick Start</h2>
+            <p>Scan an image, preview what is recoverable, then write it out:</p>
+            <pre><code>bfr-cli scan    --run run-01 disk.img
+bfr-cli recover --run run-01 --all-generations --find-deleted --dry-run
+bfr-cli recover --run run-01 --all-generations --find-deleted
+bfr-cli ls      --run run-01 --deleted --min-confidence T2</code></pre>
+
+            <h2>Raw Data Preview</h2>
+            <p>The Btrfs magic string sits 64 bytes into the primary superblock, which starts at 64 KiB:</p>
+            <pre><div class="hex-line"><span class="hex-offset">00010040</span> <span class="hex-bytes">5F 42 48 52 66 53 5F 4D</span> <span class="hex-ascii">_BHRfS_M</span></div></pre>
+
+            <h2>Next Milestones</h2>
+            <ul>
+                <li>Validate recovery against independent Btrfs images and representative disk samples</li>
+                <li>Add VMDK and QCOW2 snapshot-chain support</li>
+                <li>Expand recovery to extended attributes, symlinks and additional stale-leaf history</li>
+            </ul>
+
+            <h2>License Agreement</h2>
+            <p>Distributed under the MIT License. See <code>LICENSE</code> for the full text.</p>
+
+            <div class="signature-section">
+                <div>
+                    <div class="signature">G.Drew</div>
+                    <div style="font-size: 12px; color: var(--forest-light); margin-top: -10px;">Theophelus Chirambiwa &middot; Author</div>
+                </div>
+                <div class="sign-off-text">
+                    EVIDENCE-GRADED RECOVERY<br>
+                    MIDG.INC FORENSICS
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

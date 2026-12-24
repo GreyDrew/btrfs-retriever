@@ -1,0 +1,11 @@
+@PACKAGE_INIT@
+include(CMakeFindDependencyMacro)
+find_dependency(OpenSSL)
+find_dependency(SQLite3)
+find_dependency(Threads)
+@BFR_CONFIG_EXTRA_DEPS@
+include("${CMAKE_CURRENT_LIST_DIR}/btrfs-retriever-targets.cmake")
+# Aliases so consumers use short names.
+if(NOT TARGET btrfs_retriever::gui_api)
+  add_library(btrfs_retriever::gui_api ALIAS btrfs_retriever::bfr_gui_api)
+endif()

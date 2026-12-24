@@ -1,0 +1,28 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {"major": 3, "minor": 21, "patch": 0},
+  "configurePresets": [
+    {"name": "base", "hidden": true, "generator": "Ninja", "binaryDir": "${sourceDir}/build/${presetName}",
+     "cacheVariables": {"CMAKE_EXPORT_COMPILE_COMMANDS": "ON"}},
+    {"name": "cli", "inherits": "base", "displayName": "Release build with tests",
+     "cacheVariables": {"CMAKE_BUILD_TYPE": "RelWithDebInfo", "BTRFS_RETRIEVER_BUILD_TESTS": "ON"}},
+    {"name": "ci", "inherits": "base", "displayName": "Debug, warnings as errors",
+     "cacheVariables": {"CMAKE_BUILD_TYPE": "Debug", "BTRFS_RETRIEVER_BUILD_TESTS": "ON", "BTRFS_RETRIEVER_WERROR": "ON"}},
+    {"name": "sanitize", "inherits": "base", "displayName": "ASan + UBSan",
+     "cacheVariables": {"CMAKE_BUILD_TYPE": "Debug", "BTRFS_RETRIEVER_BUILD_TESTS": "ON", "BTRFS_RETRIEVER_WERROR": "ON", "BTRFS_RETRIEVER_SANITIZE": "ON"}},
+    {"name": "gui", "inherits": "base", "displayName": "Release build with Qt6 GUI",
+     "cacheVariables": {"CMAKE_BUILD_TYPE": "RelWithDebInfo", "BTRFS_RETRIEVER_BUILD_TESTS": "ON", "BTRFS_RETRIEVER_BUILD_GUI": "ON"}}
+  ],
+  "buildPresets": [
+    {"name": "cli", "configurePreset": "cli"},
+    {"name": "ci", "configurePreset": "ci"},
+    {"name": "sanitize", "configurePreset": "sanitize"},
+    {"name": "gui", "configurePreset": "gui"}
+  ],
+  "testPresets": [
+    {"name": "cli", "configurePreset": "cli", "output": {"outputOnFailure": true}},
+    {"name": "ci", "configurePreset": "ci", "output": {"outputOnFailure": true}},
+    {"name": "sanitize", "configurePreset": "sanitize", "output": {"outputOnFailure": true}},
+    {"name": "gui", "configurePreset": "gui", "output": {"outputOnFailure": true}}
+  ]
+}

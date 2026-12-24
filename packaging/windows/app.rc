@@ -1,0 +1,2 @@
+// Windows resource script: the application icon shown by Explorer, the taskbar and the installers.
+IDI_APPICON ICON "../../resources/icons/app.ico"
