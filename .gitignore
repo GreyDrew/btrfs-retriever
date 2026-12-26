@@ -43,3 +43,10 @@ tests/corpus/**/*.map
 crash-*
 leak-*
 timeout-*
+
+vcpkg/
+dist/
+dist-linux/
+store-stage/
+_CPack_Packages/
+*.7z
